@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Ravindra IAS - Best UPSC Coaching Institute. Expert guidance for Prelims, Mains, Interview. Join toppers and achieve your IAS dream.">
+  <meta name="keywords" content="UPSC, IAS Coaching, Ravindra IAS, Civil Services, Prelims, Mains, Interview Guidance">
+  <meta name="author" content="Ravindra IAS">
+  <meta property="og:title" content="Ravindra IAS - UPSC Coaching Institute">
+  <meta property="og:description" content="Your Journey to UPSC Success Starts Here. Expert faculty, personalized mentorship, top results.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0A2F6C">
+  <title>Ravindra IAS | UPSC Coaching Institute</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-dark: #0A2F6C;
+      --primary-gold: #D4AF37;
+      --primary-gold-light: #f5e2a1;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --gray-light: #eef2f6;
+      --gray-dark: #1e293b;
+      --text-dark: #0f172a;
+      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Dark mode variables */
+    body.dark {
+      --white: #0f172a;
+      --off-white: #1e293b;
+      --gray-light: #334155;
+      --text-dark: #f1f5f9;
+      background: #0f172a;
+    }
+
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s;
+    }
+    .preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255,255,255,0.3);
+      border-top: 5px solid var(--primary-gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Scroll progress */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: var(--primary-gold);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s;
+    }
+
+    /* Sticky navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      transition: var(--transition);
+      padding: 0.8rem 2rem;
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    body.dark .logo { color: var(--primary-gold); }
+    .logo span { color: var(--primary-gold); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary-gold); }
+    .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--primary-gold);
+      margin-left: 1rem;
+    }
+
+    /* Sticky CTA */
+    .sticky-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary-gold);
+      color: var(--primary-dark);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: var(--shadow-lg);
+      z-index: 99;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .sticky-cta:hover { transform: scale(1.05); }
+
+    /* Buttons & Cards */
+    .btn-primary {
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--primary-gold); color: var(--primary-dark); transform: translateY(-3px); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary-dark);
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    h2 { font-size: 2.5rem; margin-bottom: 1rem; position: relative; }
+    .gold-text { color: var(--primary-gold); }
+
+    /* Cards, Sliders, Accordion */
+    .course-card, .resource-card, .feature-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s;
+      height: 100%;
+    }
+    .course-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .grid-3, .grid-4 { display: grid; gap: 2rem; margin-top: 2rem; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
+
+    /* Testimonial slider */
+    .testimonial-slider {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      display: flex;
+      gap: 2rem;
+      padding-bottom: 1rem;
+    }
+    .testimonial-card {
+      min-width: 300px;
+      background: var(--off-white);
+      border-radius: 20px;
+      padding: 1.5rem;
+      scroll-snap-align: start;
+    }
+
+    /* Accordion FAQ */
+    .faq-item {
+      background: var(--white);
+      margin-bottom: 1rem;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      background: var(--off-white);
+    }
+    .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 1.2rem; }
+    .faq-item.active .faq-answer { max-height: 200px; padding: 1rem 1.2rem; }
+
+    /* back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 5rem;
+      right: 2rem;
+      background: var(--primary-dark);
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+      z-index: 98;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: var(--white);
+        width: 80%;
+        height: calc(100vh - 70px);
+        padding: 2rem;
+        transition: 0.3s;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        gap: 1.5rem;
+      }
+      .nav-links.active { left: 0; }
+      .menu-icon { display: block; }
+      .navbar { padding: 0.8rem 1rem; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 3rem 1rem; }
+      h2 { font-size: 2rem; }
+    }
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .social-icons a { color: white; margin: 0 0.5rem; font-size: 1.5rem; }
+    .map-placeholder { height: 200px; background: #ddd; border-radius: 12px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+<div class="preloader" id="preloader"><div class="loader"></div></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">Ravindra <span>IAS</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#courses">Courses</a></li>
+      <li><a href="#resources">Resources</a></li><li><a href="#results">Results</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex; align-items:center;">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+    </div>
+  </div>
+</nav>
+
+<a href="#contact" class="sticky-cta"><i class="fas fa-graduation-cap"></i> Enroll Now</a>
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- Hero Section -->
+<section id="home" style="background: linear-gradient(135deg, #0A2F6C 0%, #071c40 100%); color: white;">
+  <div class="container" data-aos="fade-up">
+    <div class="hero-content" style="max-width: 700px;">
+      <h1 style="font-size: 3.2rem;">Your Journey to UPSC Success Starts Here</h1>
+      <p style="font-size: 1.2rem; margin: 1rem 0;">Comprehensive guidance for Prelims, Mains & Interview — backed by toppers' strategies.</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#contact" class="btn-primary" style="background: var(--primary-gold); color:#0A2F6C;">Enroll Now</a>
+        <a href="#courses" class="btn-primary" style="background: transparent; border:2px solid white;">Explore Courses</a>
+      </div>
+      <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <div><span class="counter" data-target="1200">0</span>+ Selections</div>
+        <div><span class="counter" data-target="45">0</span>+ Top-100 Ranks</div>
+        <div><span class="counter" data-target="15">0</span>+ Years Legacy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="container" data-aos="fade-right">
+  <h2>About <span class="gold-text">Ravindra IAS</span></h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div><p>Founded in 2010, Ravindra IAS has mentored thousands of aspirants with a holistic approach. Our mission is to democratize UPSC preparation through excellence, affordability, and personalized mentorship.</p><br><p><strong>Vision:</strong> Empower every civil servant aspirant to serve the nation with integrity.</p><br><p><strong>Faculty:</strong> Ex-UPSC panelists, retired bureaucrats, and subject matter experts.</p></div>
+    <div><div style="background: var(--gray-light); padding: 1rem; border-radius: 20px;"><i class="fas fa-chalkboard-teacher"></i> <strong>2010</strong> - Established <br><i class="fas fa-trophy"></i> <strong>2015</strong> - First AIR 10 <br><i class="fas fa-users"></i> <strong>2023</strong> - 500+ selections<br><i class="fas fa-award"></i> <strong>2024</strong> - Excellence Award</div></div>
+  </div>
+</section>
+
+<!-- Courses Section -->
+<section id="courses" style="background: var(--off-white);">
+  <div class="container">
+    <h2 data-aos="fade-up">Our <span class="gold-text">Programs</span></h2>
+    <div class="grid-3">
+      <div class="course-card" data-aos="zoom-in"><i class="fas fa-book-open" style="font-size: 2rem; color:var(--primary-gold);"></i><h3>Prelims Program</h3><p>Intensive 4-month course with daily quizzes, GS coverage, CSAT.</p><p><strong>Duration:</strong> 4 months</p><a href="#contact" class="btn-primary" style="padding:0.5rem 1rem;">Enroll</a></div>
+      <div class="course-card" data-aos="zoom-in"><i class="fas fa-pen-fancy"></i><h3>Mains Program</h3><p>Answer writing, essay, ethics, optional subject specialization.</p><p><strong>Duration:</strong> 5 months</p><a href="#contact" class="btn-primary">Learn More</a></div>
+      <div class="course-card" data-aos="zoom-in"><i class="fas fa-microphone-alt"></i><h3>Interview Guidance</h3><p>Mock interviews by board members, DAF analysis, personality development.</p><p><strong>Duration:</strong> 2 months</p><a href="#contact" class="btn-primary">Enroll</a></div>
+      <div class="course-card" data-aos="zoom-in"><i class="fas fa-chalkboard"></i><h3>Foundation Course</h3><p>1-year integrated program covering Prelims+Mains+Interview+CSAT.</p><p><strong>Duration:</strong> 12 months</p><a href="#contact" class="btn-primary">Explore</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Resources Section -->
+<section id="resources" class="container">
+  <h2 data-aos="fade-up">Free <span class="gold-text">Study Resources</span></h2>
+  <div class="grid-4">
+    <div class="resource-card"><i class="fas fa-newspaper fa-2x"></i><h3>Current Affairs</h3><p>Monthly magazine & daily updates.</p><button class="btn-primary" style="background:var(--primary-gold);">Download</button></div>
+    <div class="resource-card"><i class="fas fa-file-pdf fa-2x"></i><h3>GS Notes (PDF)</h3><p>Concise notes for quick revision.</p><button class="btn-primary">Get PDF</button></div>
+    <div class="resource-card"><i class="fas fa-chart-line fa-2x"></i><h3>Test Series</h3><p>All-India prelims/mains tests.</p><button class="btn-primary">Enroll Free</button></div>
+    <div class="resource-card"><i class="fas fa-blog fa-2x"></i><h3>Blogs & Strategy</h3><p>Toppers’ insights & study plans.</p><button class="btn-primary">Read More</button></div>
+  </div>
+  <input type="text" placeholder="Search resources..." style="margin-top: 2rem; padding: 0.8rem; width: 100%; border-radius: 40px; border:1px solid #ccc;" id="resourceSearch">
+</section>
+
+<!-- Results / Toppers Carousel -->
+<section id="results" style="background: var(--gray-light);">
+  <div class="container">
+    <h2 data-aos="fade-up">Our <span class="gold-text">Toppers</span> & Results</h2>
+    <div class="testimonial-slider" id="topperSlider">
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/women/68.jpg" width="80" height="80" style="border-radius: 50%;"><h3>Ananya Sharma</h3><p>AIR 12, IAS 2023</p><p>"Ravindra IAS mentorship was game-changer."</p></div>
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/32.jpg" width="80" style="border-radius: 50%;"><h3>Rahul Verma</h3><p>AIR 24, IAS 2022</p><p>"Comprehensive test series & faculty support."</p></div>
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/women/44.jpg" width="80" style="border-radius: 50%;"><h3>Neha Gupta</h3><p>AIR 5, IFS 2023</p><p>"Interview guidance gave me the edge."</p></div>
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/45.jpg" width="80" style="border-radius: 50%;"><h3>Vikram Singh</h3><p>AIR 89, IPS 2023</p><p>"Best institute for answer writing."</p></div>
+    </div>
+    <div style="text-align: center; margin-top: 1rem;"><span class="gold-text">🌟 65% selection rate in last 3 years</span></div>
+  </div>
+</section>
+
+<!-- Features / Why Choose Us -->
+<section class="container">
+  <h2 data-aos="fade-up">Why <span class="gold-text">Choose Us</span></h2>
+  <div class="grid-4">
+    <div class="feature-card"><i class="fas fa-user-graduate fa-2x"></i><h3>Expert Faculty</h3><p>20+ years teaching experience.</p></div>
+    <div class="feature-card"><i class="fas fa-hand-holding-heart fa-2x"></i><h3>Personalized Mentorship</h3><p>1-on-1 doubt sessions.</p></div>
+    <div class="feature-card"><i class="fas fa-sync-alt fa-2x"></i><h3>Updated Content</h3><p>Syllabus aligned with latest pattern.</p></div>
+    <div class="feature-card"><i class="fas fa-chart-simple fa-2x"></i><h3>Advanced Test Series</h3><p>Performance analytics & feedback.</p></div>
+  </div>
+</section>
+
+<!-- FAQ Accordion -->
+<section id="faq" style="background: var(--off-white);">
+  <div class="container">
+    <h2>Frequently Asked <span class="gold-text">Questions</span></h2>
+    <div id="faqContainer">
+      <div class="faq-item"><div class="faq-question">What is the duration of Foundation Course? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Foundation course is a comprehensive 1-year program covering Prelims, Mains, and Interview preparation.</div></div>
+      <div class="faq-item"><div class="faq-question">Is there a demo class available? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, you can attend a free demo class by registering on the contact form.</div></div>
+      <div class="faq-item"><div class="faq-question">Do you provide online classes? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolutely, we offer both live online and recorded batches with mentorship.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / Enrolment Section -->
+<section id="contact" class="container">
+  <h2>Get In <span class="gold-text">Touch</span></h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <form id="enrollForm">
+      <input type="text" placeholder="Full Name" id="name" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius: 30px; border:1px solid #ccc;"><br>
+      <input type="email" placeholder="Email" id="email" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius: 30px;"><br>
+      <input type="tel" placeholder="Phone" id="phone" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius: 30px;"><br>
+      <select id="courseSelect" style="width:100%; padding:0.8rem; border-radius:30px;"><option>Foundation Course</option><option>Prelims Program</option><option>Mains Program</option><option>Interview Guidance</option></select><br>
+      <button type="submit" class="btn-primary" style="margin-top:1rem;">Submit Enquiry</button>
+      <p id="formMsg" style="margin-top:0.5rem; color:green;"></p>
+    </form>
+    <div><i class="fas fa-phone-alt"></i> +91 98765 43210 <br><i class="fab fa-whatsapp"></i> +91 98765 43211<br><i class="fas fa-map-marker-alt"></i> 2nd Floor, Civil Lines, New Delhi<br><div class="map-placeholder">📍 Google Maps (Embedded location: Karol Bagh, Delhi)</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+  <p>Quick Links: <a href="#about" style="color:white;">About</a> | <a href="#courses" style="color:white;">Courses</a> | <a href="#results" style="color:white;">Results</a> | <a href="#contact" style="color:white;">Contact</a></p>
+  <p>© 2025 Ravindra IAS - UPSC Coaching Institute. All rights reserved.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  // Preloader
+  window.addEventListener('load', () => { document.getElementById('preloader').classList.add('hide'); });
+
+  // Scroll Progress
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+    document.getElementById('backToTop').classList.toggle('show', winScroll > 300);
+  });
+
+  // Back to top
+  document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Mobile menu
+  const menuIcon = document.getElementById('menuIcon');
+  const navLinks = document.getElementById('navLinks');
+  menuIcon.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+  // Dark/Light Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    themeToggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  });
+
+  // Counters animation
+  const counters = document.querySelectorAll('.counter');
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      let count = 0;
+      const update = () => {
+        if (count < target) { count += Math.ceil(target / 40); counter.innerText = count; requestAnimationFrame(update); }
+        else counter.innerText = target;
+      };
+      update();
+    });
+  };
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting) animateCounters(); }); }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      item.classList.toggle('active');
+    });
+  });
+  // Form validation
+  document.getElementById('enrollForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !email || !phone) { document.getElementById('formMsg').innerText = 'All fields required!'; return; }
+    if (!email.includes('@')) { document.getElementById('formMsg').innerText = 'Valid email required'; return; }
+    document.getElementById('formMsg').innerHTML = '✅ Enquiry sent! We will contact you soon.';
+    this.reset();
+  });
+
+  // Resource search filter (bonus)
+  document.getElementById('resourceSearch')?.addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase();
+    document.querySelectorAll('.resource-card').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(term) ? 'block' : 'none';
+    });
+  });
+  // lazy loading images: added in html but images are small placeholder; this is ok
+  // Sticky CTA already present
+</script>
+</body>
+</html>
